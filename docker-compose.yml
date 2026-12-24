@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:17
+    environment:
+      POSTGRES_PASSWORD: localonly
+      POSTGRES_DB: beds
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d beds"]
+      interval: 3s
+      retries: 20
+  api:
+    build: ./backend
+    environment:
+      DATABASE_URL: postgresql://postgres:localonly@db:5432/beds
+      DATA_DIR: /data
+    volumes:
+      - ./data:/data:ro
+    command: sh -c "python -m app.load && uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
