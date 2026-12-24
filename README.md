@@ -19,4 +19,3 @@ Then open http://localhost:8000/docs
 - Only 4 sites are seeded; figures are unverified until checked (`verified_by_me` in data/claims.csv).
 - The council page parser is tested on a made-up sample only.
 
-Built with help from Claude.
