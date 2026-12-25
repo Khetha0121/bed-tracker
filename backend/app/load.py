@@ -7,6 +7,7 @@ HERE = pathlib.Path(__file__).parent
 DATA = pathlib.Path(os.getenv("DATA_DIR", HERE.parents[1] / "data"))
 POSTCODE = re.compile(r"\b[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}\b")
 COUNCIL = "https://www.southampton.gov.uk/planning-building-control/planning-building-control-online-documents/student-accommodation-position-statement-as-of-1-april-2026/"
+PDF_URLS = {"Planning_Application.pdf": "https://www.southampton.gov.uk/moderngov/(S(14eft3rrwgn1aemi53ngn0ur))/documents/s84130/2%20Northam%20Rd%20Car%20Park%20PBSA%2025.00127.FUL%20PANEL%20REPORT.%20Final.pdf"}
 
 def parse_saved_page(path):
     """Pull site rows (table rows with a postcode) from the saved council page."""
@@ -27,13 +28,17 @@ def parse_saved_page(path):
     return rows
 
 def read_csv(name):
-    with open(DATA / name, newline="") as f:
+    with open(DATA / name, newline="", encoding="utf-8-sig") as f:
         return list(csv.DictReader(f))
 
 def load():
     schemes = read_csv("schemes.csv")
     for path in sorted((DATA / "raw").glob("*.htm*")):
         schemes += parse_saved_page(path)
+    if (DATA / "extracted.csv").exists():  # only rows a person approved
+        schemes += [{"name": r["name"], "beds": r["beds"], "status": r["status"],
+                     "source_url": f"{PDF_URLS[r['file']]}#page={r['page']}"}
+                    for r in read_csv("extracted.csv") if r["approved"].strip().lower() == "yes"]
     with connect() as con:  # one transaction: all or nothing
         con.execute((HERE / "schema.sql").read_text())
         for r in read_csv("claims.csv"):

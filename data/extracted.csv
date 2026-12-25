@@ -1,0 +1,5 @@
+file,name,beds,status,page,quote,quote_found,model,approved
+Planning_Application.pdf,Car Park Opposite 2 Northam Road,93,proposed,1,Construction of purpose-built student accommodation 4-5-storeys in height to provide 93 studio units,yes,gemini-3.8-flash,yes
+Planning_Application.pdf,Firehouse,,approved,18,"other approved student schemes in the city, including Firehouse (16–25 sq.m)",yes,gemini-3.8-flash,no
+Planning_Application.pdf,Land rear of the Dolphin Hotel,,approved,18,"other approved student schemes in the city, including Firehouse (16–25 sq.m), land rear of the Dolphin Hotel (15–29 sq.m)",yes,gemini-3.8-flash,no
+Planning_Application.pdf,Mercury Point,,approved,18,"other approved student schemes in the city, including Firehouse (16–25 sq.m), land rear of the Dolphin Hotel (15–29 sq.m) and Mercury Point (18–24 sq.m).",yes,gemini-3.8-flash,no
