@@ -3,3 +3,6 @@ uvicorn[standard]
 psycopg[binary]
 pandas
 lxml
+google-genai
+pdfplumber
+httpx

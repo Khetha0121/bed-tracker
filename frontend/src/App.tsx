@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import Ask from "./Ask";
 
 const API = import.meta.env.VITE_API_URL ?? "http://localhost:8000";
 
@@ -101,6 +102,7 @@ export default function App() {
         <p role="status">Loading. A sleeping server can take about a minute to wake.</p>
       ) : (
         <>
+          <Ask api={API} />
           <Claims claims={data.claims} />
           <Sites sites={data.sites} />
           <section>
